@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-dark-900: #0a0a1a;
+    --color-dark-800: #0f0f23;
+    --color-dark-700: #1a1a2e;
+    --color-dark-600: #16213e;
+    --color-dark-500: #1e2a4a;
+    --color-electric-blue: #00d4ff;
+    --color-electric-purple: #7c3aed;
+    --color-electric-cyan: #06b6d4;
+  }
+
+  body {
+    @apply bg-dark-900 text-white;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .neon-glow {
+    text-shadow:
+      0 0 7px rgba(0, 212, 255, 0.6),
+      0 0 10px rgba(0, 212, 255, 0.4),
+      0 0 21px rgba(0, 212, 255, 0.2),
+      0 0 42px rgba(0, 212, 255, 0.1);
+  }
+
+  .glass {
+    @apply backdrop-blur-lg bg-white/5 border border-white/10 rounded-2xl;
+  }
+
+  .glass-card {
+    @apply backdrop-blur-lg bg-white/5 border border-white/10 rounded-xl;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.08) 100%);
+  }
+}
+
+@layer utilities {
+  .text-gradient-blue {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-electric-blue to-electric-purple;
+  }
+
+  .text-gradient-cyan {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-electric-cyan to-electric-blue;
+  }
+}
+
+/* Shimmer animation for skeleton loading states */
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
